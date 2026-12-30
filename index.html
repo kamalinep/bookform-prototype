@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Amber bookform, two versions</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Clickable prototype. Names, prices and dates are samples; nothing is sent or saved.">
@@ -22,23 +22,32 @@
 </head>
 <body>
 <header>
-  <h1>Amber bookform, two versions</h1>
-  <p>Tap a field, then type or tap the grey suggestion to fill in a sample. Prototype only: nothing is sent or saved.</p>
+  <div><h1>Amber bookform</h1><p>Nothing is sent or saved</p></div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" aria-selected="true" data-tab="0">Step by step</button>
     <button type="button" role="tab" aria-selected="false" data-tab="1">One long page</button>
   </div>
+  <button type="button" class="again" data-again>Start again</button>
 </header>
 <main>
-  <section class="on">
-    <div class="cap"><h2>Step by step</h2><button type="button" data-again="0">Start again</button></div>
-    <div class="phone" data-mode="steps"></div>
-  </section>
-  <section>
-    <div class="cap"><h2>One long page</h2><button type="button" data-again="1">Start again</button></div>
-    <div class="phone" data-mode="long"></div>
-  </section>
+  <div class="device">
+    <i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+    <div class="screen">
+      <div class="phone on" data-mode="steps"></div>
+      <div class="phone" data-mode="long"></div>
+      <i class="isl"></i><i class="home"></i>
+    </div>
+  </div>
 </main>
+<div class="flo out">
+  <button type="button" class="tab" aria-label="Switch version" aria-expanded="false"><i>⇄</i><span>Step by step</span></button>
+  <div class="list" role="dialog" aria-label="Switch version">
+    <small>Switch version</small>
+    <button type="button" data-tab="0">Step by step</button>
+    <button type="button" data-tab="1">One long page</button>
+    <button type="button" data-again>Start again</button>
+  </div>
+</div>
 <script src="js/icons.js"></script>
 <script src="js/rooms.js"></script>
 <script src="js/done.js"></script>
