@@ -27,18 +27,24 @@ main { position: relative; flex: 1; min-height: 0; }
 .after { position: absolute; inset: 0; z-index: 20; background: #fff; opacity: 0; visibility: hidden; transition: opacity .3s ease-out, visibility 0s .3s; }
 .after.y { opacity: 1; visibility: visible; transition: opacity .36s ease-out; }
 /* the iPhone's own numbers: the clock's strip is 62, the page's name stands in the middle of the 68 under it, the pills 80 */
-@media (min-width: 601px) {
+@media (min-width: 601px), (not (pointer: coarse)) {
   .phone .eng { --tb: calc(var(--sb) + 62px); }
   .phone .eng .sb { height: 62px; padding-top: 4px; }
   .phone .eng .o-h { height: 130px; padding-top: 62px; }
   .phone .eng .q-f { padding-bottom: 6px; }
 }
+/* a narrow window on a computer keeps the iPhone, the row above it gets shorter */
+@media (max-width: 720px) {
+  header { grid-template-columns: auto auto; justify-content: space-between; gap: 8px; padding: 0 16px; }
+  header > div:first-child { display: none; }
+}
+@media (max-width: 420px) { .tabs button { padding: 0 8px; } .again { padding: 0 8px; } .tabs button, .again { font-size: 12px; } }
 /* long lists only draw the rows that are on the screen */
 .phone .ol button { content-visibility: auto; contain-intrinsic-size: auto 52px; }
 
 /* the switch that floats over the app: the same small tab at the edge */
 .flo { display: none; }
-@media (max-width: 600px) {
+@media (max-width: 600px) and (pointer: coarse) {
   html, body { background: #fff; }
   header, .k, .isl, .home { display: none; }
   .device { inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; background: #fff; box-shadow: none; }

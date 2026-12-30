@@ -5,9 +5,9 @@ let shown = 0;
 
 // The design is drawn for a phone of at least 375 by 700. Where a browser leaves less, everything gets a touch smaller together, so nothing is ever cut.
 const fit = () => {
-  const phone = innerWidth <= 600, W = stage.clientWidth, H = stage.clientHeight;
+  const phone = matchMedia('(max-width: 600px) and (pointer: coarse)').matches, W = stage.clientWidth, H = stage.clientHeight;
   if (!phone) {
-    const k = Math.min(1, (H - 24) / 898);
+    const k = Math.min(1, (H - 24) / 898, (W - 24) / 438);
     device.style.transform = `translateX(-50%) scale(${k})`; device.style.transformOrigin = '50% 0';
     phones.forEach(p => { p.style.cssText = ''; });
     return;
