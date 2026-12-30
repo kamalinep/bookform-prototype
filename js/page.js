@@ -19,6 +19,9 @@ const fit = () => {
 fit();
 new ResizeObserver(fit).observe(stage);
 
+// the same for browsers that don't know overflow: clip
+document.addEventListener('scroll', e => { const t = e.target; if (t.nodeType === 1 && t.matches('body, .screen, .phone, .eng, .ph, .o-all, .x-all, .ho, .q-s') && (t.scrollTop || t.scrollLeft)) t.scrollTo(0, 0); }, true);
+
 const make = i => forms[i] ||= bookform(phones[i], phones[i].dataset.mode);
 const form = i => { make(i); return phones[i]._t; };
 

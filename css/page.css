@@ -24,6 +24,8 @@ main { position: relative; flex: 1; min-height: 0; }
 .phone input { -webkit-user-select: text; user-select: text; }
 .isl { position: absolute; z-index: 60; left: 50%; top: 14px; width: 126px; height: 37px; margin-left: -63px; border-radius: 19px; background: #000; pointer-events: none; }
 .home { position: absolute; z-index: 60; left: 50%; bottom: 8px; width: 140px; height: 5px; margin-left: -70px; border-radius: 3px; background: #11151C; pointer-events: none; }
+/* these only cut what sticks out. Nothing, not a phone's own keyboard or the Tab key, may scroll them */
+body, .screen, .phone, .phone .eng, .phone .eng .ph, .phone .eng .o-all, .phone .eng .x-all, .phone .eng .ho, .after .ph { overflow: clip; }
 .after { position: absolute; inset: 0; z-index: 20; background: #fff; opacity: 0; visibility: hidden; transition: opacity .3s ease-out, visibility 0s .3s; }
 .after.y { opacity: 1; visibility: visible; transition: opacity .36s ease-out; }
 /* the iPhone's own numbers: the clock's strip is 62, the page's name stands in the middle of the 68 under it, the pills 80 */
